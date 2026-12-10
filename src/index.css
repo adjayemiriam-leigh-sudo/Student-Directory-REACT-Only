@@ -1,0 +1,47 @@
+/* Makes padding and borders count inside an element's width,
+   which prevents layout surprises */
+* { box-sizing: border-box; }
+
+body { font-family: Arial, sans-serif; margin: 0; background: #f4f6f8; }
+
+/* Centers the content and stops it getting too wide on big screens */
+.container { max-width: 1100px; margin: 0 auto; padding: 20px; }
+h1 { text-align: center; }
+
+.search {
+  display: block; width: 100%; max-width: 400px;
+  margin: 0 auto 24px; padding: 10px 14px;
+  border: 1px solid #ccc; border-radius: 8px; font-size: 16px;
+}
+
+/* RESPONSIVE PART: auto-fill + minmax creates as many columns as fit.
+   Wide screen = 3-4 columns, tablet = 2, phone = 1. No media queries needed. */
+.grid {
+  display: grid; gap: 16px;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+}
+
+.card {
+  background: white; padding: 16px; border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1); cursor: pointer;
+  transition: transform 0.15s;
+}
+.card:hover { transform: translateY(-4px); } /* small lift on hover */
+
+/* Used for the loading, error and empty messages */
+.message { text-align: center; margin-top: 40px; font-size: 18px; }
+.error { color: #c0392b; }
+
+/* Dark background that covers the whole screen behind the popup */
+.overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.5);
+  display: flex; align-items: center; justify-content: center; padding: 16px;
+}
+.modal {
+  background: white; padding: 24px; border-radius: 12px;
+  max-width: 480px; width: 100%;
+}
+.modal button {
+  margin-top: 12px; padding: 8px 16px; border: none;
+  background: #2563eb; color: white; border-radius: 6px; cursor: pointer;
+}
